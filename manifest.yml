@@ -1,0 +1,33 @@
+lzc-sdk-version: "0.1"
+name: AnonUpload
+package: xyz.mxue.anonupload
+version: 0.0.1
+description: AnonUpload 是一款简单、无数据库的 PHP 文件上传器。它以隐私为设计理念，不显示使用的直接文件名。 AnonUpload
+  可在任何地方使用！Nginx、Apache、Lightspeed，任何东西都可以使用！我们不使用重写，只使用纯 PHP。
+homepage: https://github.com/Supernova3339/anonupload
+author: Supernova3339
+application:
+  subdomain: anonupload
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://anonupload.xyz.mxue.anonupload.lzcapp:80/
+services:
+  anonupload:
+    image: registry.lazycat.cloud/mxuexxmy/xxmymxue/anonfiles:60e498d44acc875e
+    environment:
+      - ADMIN_EMAIL=admin@admin.com
+      - ADMIN_PASSWORD=password
+      - APP_FILELIST=jpeg,jpg,gif,png,zip,xls,doc,mp3,mp4,mpeg,wav,avi,rar,7z,txt
+      - APP_SIZE_VERIFICATION=true
+      - APP_FILE_DESTINATION=files
+      - APP_BASE_URL=https://anonupload.mxuexxmy.heiyu.space/
+      - APP_MAX_SIZE=10000000000
+      - APP_MIN_SIZE=0
+      - APP_CONTACT_EMAIL=changeme@dontforget.okay
+      - APP_DOWNLOAD_TIME=30
+    binds:
+      - /lzcapp/var/files:/var/www/html/files

@@ -1,0 +1,30 @@
+{
+  "name": "AnonUpload",
+  "package": "xyz.mxue.anonupload",
+  "description": "AnonUpload 是一款简单、无数据库的 PHP 文件上传器。它以隐私为设计理念，不显示使用的直接文件名。 AnonUpload 可在任何地方使用！Nginx、Apache、Lightspeed，任何东西都可以使用！我们不使用重写，只使用纯 PHP。",
+  "homepage": "https://github.com/Supernova3339/anonupload",
+  "author": "Supernova3339",
+  "app_features": [],
+  "subdomain": "anonupload",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "anonupload_80_80": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_xxmymxue_anonfiles_1": {
+    "originalImage": "xxmymxue/anonfiles:1",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/xxmymxue/anonfiles:60e498d44acc875e",
+    "timestamp": "2025-03-09T01:17:49.063Z"
+  },
+  "anonupload_volume_/var/www/html/files_action": "emptyDir",
+  "anonupload_volume_/var/www/html/files_location": "app_data"
+}
